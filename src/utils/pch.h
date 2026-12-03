@@ -1,3 +1,19 @@
+/*
+ * PCG32 random number generator.
+ *
+ * Derived from pcg_basic.c of pcg-c-basic (https://github.com/imneme/pcg-c-basic).
+ * Original: PCG Random Number Generation for C.
+ * Copyright 2014 Melissa O'Neill <oneill@pcg-random.org>
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Licensed under the Apache License, Version 2.0. You may not use this file except in compliance with
+ * the License. You can get a copy of the License at http://www.apache.org/licenses/LICENSE-2.0
+ * The software is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND.
+ * See the License for the permissions and limitations.
+ *
+ * Modified: the generator is a C++ class in the namespace `pcg`. The constructors and `next_float()` are
+ * added.
+ */
 #pragma once
 
 #pragma once
