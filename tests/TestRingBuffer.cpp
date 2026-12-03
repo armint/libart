@@ -1,7 +1,11 @@
 #include <cstdint>
 #include <doctest/doctest.h>
+#include <type_traits>
 
 #include "utils/RingBuffer.h"
+
+// No virtual destructor: it would link operator delete and the heap through the deleting destructor.
+static_assert(!std::has_virtual_destructor_v<RingBuffer<uint8_t, 4>>);
 
 TEST_CASE("[RingBuffer] push/pop and wraparound") {
    RingBuffer<uint8_t, 4> rb; // capacity() == 3
