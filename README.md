@@ -71,8 +71,8 @@ The repository has one branch: `main`. All work, bug fixes too, goes to `main` t
 
 ## License
 
-libArT is licensed under the [MIT License](LICENSE). Some code comes from other authors: FatFs, `tfp_printf` and
-`lists`. It keeps its own license. CMake also fetches dependencies, for example Ryu, that have their own licenses.
+libArT is licensed under the [MIT License](LICENSE). Some code comes from other authors: FatFs, `tfp_printf`, `lists` and
+`pch.h`. It keeps its own license. CMake also fetches dependencies, for example Ryu, that have their own licenses.
 [THIRD_PARTY.md](THIRD_PARTY.md) lists each part with its copyright holder and license.
 
 A firmware that links `art-core` must include the copyright notice and the license of `tfp_printf` in its
