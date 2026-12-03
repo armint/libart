@@ -15,8 +15,6 @@ namespace art::usb {
  */
 class ControllerEvents {
    public:
-   virtual ~ControllerEvents() = default;
-
    /// The host drove a bus reset. The controller has set the device address to 0 and closed all endpoints.
    virtual void busReset() = 0;
 
@@ -52,6 +50,8 @@ class ControllerEvents {
    virtual void inPacketSent(uint8_t endpointAddress) = 0;
 
    protected:
+   // Not virtual: nothing deletes through a base pointer, and a virtual destructor links the heap (operator delete).
+   ~ControllerEvents() = default;
    ControllerEvents() = default;
    ControllerEvents(const ControllerEvents &) = default;
    ControllerEvents &operator=(const ControllerEvents &) = default;
@@ -85,8 +85,6 @@ class ControllerEvents {
  */
 class DeviceController {
    public:
-   virtual ~DeviceController() = default;
-
    /// Sets the receiver of the events. usb::Device calls this in its constructor; nullptr removes it.
    virtual void setEventHandler(ControllerEvents *handler) = 0;
 
@@ -176,6 +174,8 @@ class DeviceController {
    virtual void armOutTransfer(uint8_t endpointAddress) = 0;
 
    protected:
+   // Not virtual: nothing deletes through a base pointer, and a virtual destructor links the heap (operator delete).
+   ~DeviceController() = default;
    DeviceController() = default;
    DeviceController(const DeviceController &) = default;
    DeviceController &operator=(const DeviceController &) = default;

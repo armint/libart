@@ -28,8 +28,6 @@ class Device;
  */
 class Function {
    public:
-   virtual ~Function() = default;
-
    /**
     * @param firstInterface The bInterfaceNumber of the first interface of the function.
     * @param interfaceCount The number of interfaces, at least 1.
@@ -118,6 +116,9 @@ class Function {
    }
 
    protected:
+   // Not virtual: nothing deletes through a base pointer, and a virtual destructor links the heap (operator delete).
+   ~Function() = default;
+
    /// The device the function is registered with, nullptr before Device::addFunction().
    [[nodiscard]] Device *device() const {
       return device_;

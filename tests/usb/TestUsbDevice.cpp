@@ -1,4 +1,5 @@
 #include "FakeDeviceController.h"
+#include "usb/CdcAcmFunction.h"
 #include "usb/Device.h"
 #include "usb/Function.h"
 #include "usb/VendorRequestHandler.h"
@@ -7,6 +8,7 @@
 #include <cstdint>
 #include <doctest/doctest.h>
 #include <optional>
+#include <type_traits>
 #include <utility>
 #include <vector>
 
@@ -14,6 +16,15 @@ using namespace art::usb;
 using namespace art::usb::test;
 
 namespace {
+
+// A virtual destructor makes GCC emit a deleting destructor, which links operator delete and the heap. Nothing deletes
+// through these interfaces, so their destructors are protected and not virtual.
+static_assert(!std::has_virtual_destructor_v<Function>);
+static_assert(!std::has_virtual_destructor_v<ControllerEvents>);
+static_assert(!std::has_virtual_destructor_v<DeviceController>);
+static_assert(!std::has_virtual_destructor_v<CdcAcmEvents>);
+static_assert(!std::has_virtual_destructor_v<VendorRequestHandler>);
+static_assert(!std::has_virtual_destructor_v<CdcAcmFunction<64, 64>>);
 
 // bmRequestType values.
 constexpr uint8_t kStandardDeviceIn = 0x80u;

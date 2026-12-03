@@ -92,7 +92,7 @@ class Device final : public ControllerEvents {
     * The controller and the descriptors are referenced, not copied.
     */
    Device(DeviceController &controller, const Descriptors &descriptors);
-   ~Device() override;
+   ~Device();
 
    Device(const Device &) = delete;
    Device &operator=(const Device &) = delete;

@@ -132,6 +132,7 @@ class VendorBulkFunction : public Function {
     * @param endpoints The endpoints of the interface.
     */
    VendorBulkFunction(uint8_t interfaceNumber, const VendorBulkEndpoints &endpoints);
+   ~VendorBulkFunction() = default;
 
    /**
     * @brief An OUT packet arrived.
