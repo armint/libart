@@ -102,6 +102,7 @@ file(GLOB TEST_SOURCES
         usb/TestVendorBulkFunction.cpp
         usb/TestHidFunction.cpp
         usb/TestMsOs20.cpp
+        usb/TestByteQueue.cpp
 )
 
 # The other storage tests, the BlockDevice contract suite and the device and file system mocks use C++20 (designated
@@ -356,6 +357,7 @@ set(_ART_COMPAT_MODULE_SOURCES
         usb/TestVendorBulkFunction.cpp
         usb/TestHidFunction.cpp
         usb/TestMsOs20.cpp
+        usb/TestByteQueue.cpp
         stubs/timestamp.cpp
         stubs/delay.cpp
         ../src/streams/CountingWritableWrapper.cpp

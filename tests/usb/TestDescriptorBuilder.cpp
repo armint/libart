@@ -261,3 +261,16 @@ TEST_CASE("[usb::descriptor] usb::Device serves and uses the built descriptors")
       CHECK(controller.isOpen(endpointAddress));
    }
 }
+
+#if defined(__cpp_constinit)
+namespace {
+art::usb::descriptor::SerialNumber<2> serialNumber;
+// SerialNumber::bytes() is constexpr, so a string table that references the serial number needs no startup code.
+constinit const std::array<art::span<const uint8_t>, 1> strings{ serialNumber.bytes() };
+} // namespace
+
+TEST_CASE("[usb::descriptor::SerialNumber] bytes() allows a constinit string table") {
+   CHECK(strings[0].size() == art::usb::descriptor::SerialNumber<2>::kSize);
+   CHECK(strings[0].data() == serialNumber.bytes().data());
+}
+#endif

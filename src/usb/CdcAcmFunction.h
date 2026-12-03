@@ -1,12 +1,12 @@
 #pragma once
 
+#include "usb/ByteQueue.h"
 #include "usb/Function.h"
 #include "usb/UsbTypes.h"
 #include "utils/compat/span.h"
 #include <array>
 #include <cstddef>
 #include <cstdint>
-#include <etl/circular_buffer.h>
 #include <optional>
 
 namespace art::usb {
@@ -290,13 +290,10 @@ class CdcAcmFunctionBase : public Function {
    /**
     * @param controlInterface The bInterfaceNumber of the communication interface. The data interface is the next.
     * @param endpoints The endpoints of the two interfaces.
-    * @param rxQueue The RX queue, with a capacity of at least kDataPacketSize.
-    * @param txQueue The TX queue.
+    * @param rxStorage The storage of the RX queue, at least kDataPacketSize bytes.
+    * @param txStorage The storage of the TX queue, at least 1 byte.
     */
-   CdcAcmFunctionBase(uint8_t controlInterface,
-                      const CdcAcmEndpoints &endpoints,
-                      etl::icircular_buffer<uint8_t> &rxQueue,
-                      etl::icircular_buffer<uint8_t> &txQueue);
+   CdcAcmFunctionBase(uint8_t controlInterface, const CdcAcmEndpoints &endpoints, art::span<uint8_t> rxStorage, art::span<uint8_t> txStorage);
 
    private:
    /// Takes the packet sizes of the data endpoints at the bus speed from the descriptor.
@@ -319,8 +316,8 @@ class CdcAcmFunctionBase : public Function {
    void setControlLineState(uint16_t state);
 
    CdcAcmEndpoints endpoints_;
-   etl::icircular_buffer<uint8_t> &rxQueue_;
-   etl::icircular_buffer<uint8_t> &txQueue_;
+   detail::ByteQueue rxQueue_;
+   detail::ByteQueue txQueue_;
 
    CdcAcmEvents *eventHandler_{ nullptr };
    LineCoding lineCoding_{};
@@ -363,14 +360,14 @@ class CdcAcmFunction final : public CdcAcmFunctionBase {
 
    public:
    CdcAcmFunction(uint8_t controlInterface, const CdcAcmEndpoints &endpoints)
-      : CdcAcmFunctionBase(controlInterface, endpoints, rxBuffer_, txBuffer_) {
+      : CdcAcmFunctionBase(controlInterface, endpoints, art::span<uint8_t>(rxBuffer_, RxSize), art::span<uint8_t>(txBuffer_, TxSize)) {
    }
 
    private:
-   // The base class is constructed before these members. Its constructor only stores the references and does not
-   // use them.
-   etl::circular_buffer<uint8_t, RxSize> rxBuffer_;
-   etl::circular_buffer<uint8_t, TxSize> txBuffer_;
+   // The base class is constructed before these members. Its constructor only stores their addresses and does not
+   // use them. Not initialized: the queues write a byte before they read it.
+   uint8_t rxBuffer_[RxSize];
+   uint8_t txBuffer_[TxSize];
 };
 
 } // namespace art::usb
