@@ -71,14 +71,9 @@ The repository has one branch: `main`. All work, bug fixes too, goes to `main` t
 
 ## License
 
-libArT is licensed under the [MIT License](LICENSE). Some files in `src/` are third-party code under their own
-licenses:
+libArT is licensed under the [MIT License](LICENSE). Some code comes from other authors: FatFs, `tfp_printf` and
+`lists`. It keeps its own license. CMake also fetches dependencies, for example Ryu, that have their own licenses.
+[THIRD_PARTY.md](THIRD_PARTY.md) lists each part with its copyright holder and license.
 
-- `src/storage/fatfs/`: FatFs, under the FatFs license (`src/storage/fatfs/LICENSE.txt`).
-- `src/utils/lists.h` and `src/utils/lists.cpp`: from µOS++, MIT License.
-- `src/utils/tfp_printf.h` and `src/utils/tfp_printf.cpp`: from Kustaa Nyholm / SpareTimeLabs, BSD 3-clause
-  license. `art-core` always contains this code. Thus a firmware that links `art-core` must include its copyright
-  notice and license (in `src/utils/tfp_printf.h`) in its documentation.
-
-CMake fetches the dependencies (ETL, ArduinoJson, Ryu, span-compat and littlefs). They have their own licenses. Ryu
-is used under the Boost Software License 1.0.
+A firmware that links `art-core` must include the copyright notice and the license of `tfp_printf` in its
+documentation (see [THIRD_PARTY.md](THIRD_PARTY.md)).
