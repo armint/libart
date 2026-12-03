@@ -19,6 +19,11 @@ the documentation of a binary distribution. The target `art-core` always
 contains `tfp_printf`. Thus a firmware that links `art-core` must include
 that notice.
 
+The Apache-2.0 license of `pch.h` needs a copy of the license, and of the
+notices in `pch.h`, with a binary distribution. The target `art-core` also
+always contains `pch.h`. Thus a firmware that links `art-core` must include
+them.
+
 ## Dependencies that CMake fetches
 
 CMake fetches these projects at configure time. They are not part of this
