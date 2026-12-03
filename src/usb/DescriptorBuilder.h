@@ -434,7 +434,7 @@ class SerialNumber {
    }
 
    /// The descriptor, for usb::Descriptors::strings. The span stays valid as long as the object.
-   [[nodiscard]] art::span<const uint8_t> bytes() const {
+   [[nodiscard]] constexpr art::span<const uint8_t> bytes() const {
       return art::span<const uint8_t>(descriptor_.data(), descriptor_.size());
    }
 
