@@ -53,8 +53,6 @@ struct LineCoding {
  */
 class CdcAcmEvents {
    public:
-   virtual ~CdcAcmEvents() = default;
-
    /**
     * @brief The host sent SET_LINE_CODING.
     *
@@ -101,6 +99,8 @@ class CdcAcmEvents {
    }
 
    protected:
+   // Not virtual: nothing deletes through a base pointer, and a virtual destructor links the heap (operator delete).
+   ~CdcAcmEvents() = default;
    CdcAcmEvents() = default;
    CdcAcmEvents(const CdcAcmEvents &) = default;
    CdcAcmEvents &operator=(const CdcAcmEvents &) = default;
@@ -285,6 +285,8 @@ class CdcAcmFunctionBase : public Function {
    void endpointHaltCleared(uint8_t endpointAddress) override;
 
    protected:
+   ~CdcAcmFunctionBase() = default;
+
    /**
     * @param controlInterface The bInterfaceNumber of the communication interface. The data interface is the next.
     * @param endpoints The endpoints of the two interfaces.

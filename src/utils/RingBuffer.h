@@ -220,16 +220,14 @@ struct Index {
 // Cost of inheriting this: every RingBuffer<T, Size, IndexT> instantiation
 // gains a vtable pointer (sizeof grows accordingly) plus one indirect call
 // per single-element operation when accessed through RingBufferBase&/*. Each
-// distinct instantiation also emits its own vtable and out-of-line virtual
-// destructor, which is flash cost beyond the usual per-instantiation template
-// code bloat. Skip this base class (use the concrete RingBuffer directly) if
-// neither the non-templated call site nor the vtable/flash cost is wanted.
+// distinct instantiation also emits its own vtable, which is flash cost beyond
+// the usual per-instantiation template code bloat. Skip this base class (use
+// the concrete RingBuffer directly) if neither the non-templated call site nor
+// the vtable/flash cost is wanted.
 // ---------------------------------------------------------------------------
 template <typename T>
 class RingBufferBase {
    public:
-   virtual ~RingBufferBase() = default;
-
    [[nodiscard]] virtual bool try_push(const T &value) noexcept = 0;
    [[nodiscard]] virtual bool try_pop(T &out) noexcept = 0;
 
@@ -247,6 +245,10 @@ class RingBufferBase {
     * Reset to empty. Only safe when neither producer nor consumer is active.
     */
    virtual void clear() noexcept = 0;
+
+   protected:
+   // Not virtual: nothing deletes through a base pointer, and a virtual destructor links the heap (operator delete).
+   ~RingBufferBase() = default;
 };
 
 // ---------------------------------------------------------------------------

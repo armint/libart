@@ -20,8 +20,6 @@ namespace art::usb {
  */
 class VendorRequestHandler {
    public:
-   virtual ~VendorRequestHandler() = default;
-
    VendorRequestHandler() = default;
    VendorRequestHandler(const VendorRequestHandler &) = delete;
    VendorRequestHandler &operator=(const VendorRequestHandler &) = delete;
@@ -41,6 +39,10 @@ class VendorRequestHandler {
     * std::nullopt stalls the request in both directions.
     */
    virtual std::optional<art::span<const uint8_t>> vendorRequest(const SetupPacket &setup, art::span<uint8_t> buffer) = 0;
+
+   protected:
+   // Not virtual: nothing deletes through a base pointer, and a virtual destructor links the heap (operator delete).
+   ~VendorRequestHandler() = default;
 };
 
 } // namespace art::usb
