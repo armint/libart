@@ -7,12 +7,12 @@ namespace art::usb {
 
 CdcAcmFunctionBase::CdcAcmFunctionBase(uint8_t controlInterface,
                                        const CdcAcmEndpoints &endpoints,
-                                       etl::icircular_buffer<uint8_t> &rxQueue,
-                                       etl::icircular_buffer<uint8_t> &txQueue)
+                                       art::span<uint8_t> rxStorage,
+                                       art::span<uint8_t> txStorage)
    : Function(controlInterface, 2u)
    , endpoints_(endpoints)
-   , rxQueue_(rxQueue)
-   , txQueue_(txQueue) {
+   , rxQueue_(rxStorage.data(), rxStorage.size())
+   , txQueue_(txStorage.data(), txStorage.size()) {
 }
 
 size_t CdcAcmFunctionBase::read(art::span<uint8_t> buffer) {
@@ -29,7 +29,7 @@ size_t CdcAcmFunctionBase::write(art::span<const uint8_t> data) {
    if(!configured_) {
       return 0u;
    }
-   // etl::circular_buffer::push() overwrites the oldest byte when the queue is full, so push only what fits.
+   // push() needs room, so push only what fits.
    const size_t count = std::min(data.size(), txQueue_.available());
    for(size_t index = 0u; index < count; ++index) {
       txQueue_.push(data[index]);

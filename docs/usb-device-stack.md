@@ -114,7 +114,7 @@ size_t taken = serial.write(data);
     `false` to stall the request. Declare SEND_BREAK in the descriptor with
     `cdcAcm(cdc::kAcmLineCoding | cdc::kAcmSendBreak)`.
   - Without an event handler, the function accepts every line coding and stalls SEND_BREAK.
-- **Queues**: two `etl::circular_buffer` queues, with the capacities `RxSize` and `TxSize` in bytes. `RxSize` must
+- **Queues**: two byte queues in the object, with the capacities `RxSize` and `TxSize` in bytes. `RxSize` must
   be at least 64, and at least 512 on a device that runs at high speed. `CdcAcmFunctionBase` has the API without the sizes, for code that only reads and writes.
 - **TX**: `write()` takes the data that fits into the TX queue and never waits. The function sends the queue in
   packets of 64 bytes, also at high speed. If the last packet fills the `wMaxPacketSize` of the IN endpoint, a
