@@ -7,9 +7,8 @@ and its CMake options. [Vocabulary types](vocabulary-types.md) describes the C++
 
 - C++17 or newer, with GCC 11 or later or Clang 9 or later (`utils/compat/bit.h` needs `__builtin_bit_cast`). CI
   builds and tests with GCC at C++17, C++20 and C++23, and with Clang at C++17 and C++23. These minimum versions are
-  not tested: CI uses GCC 14.2 and Clang 20.1, with arm-none-eabi-gcc 15.3 on GitHub Actions
-  (`.github/workflows/`, image `ghcr.io/armint/firmware-build-image:v1.15.0`) and 14.3 on GitLab CI (`.gitlab-ci.yml`,
-  `firmware-builder:v1.14.0`).
+  not tested: CI uses GCC 14.2, Clang 20.1 and arm-none-eabi-gcc 15.3 on GitHub Actions
+  (`.github/workflows/`, image `ghcr.io/armint/firmware-build-image:v1.15.0`).
 - With `ART_USE_STD_EXPECTED_SPAN=ON` (the default unless `CMAKE_CXX_STANDARD` is below 23, see
   [CMake options](#cmake-options)), C++23:
   `art-core`, `art-rtos` and `art-storage-littlefs` then require `cxx_std_23`. With `OFF` they require

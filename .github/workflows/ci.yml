@@ -1,8 +1,7 @@
 name: CI
 
-# The same checks as .gitlab-ci.yml, in the public image of https://github.com/armint/firmware-build-image.
-# The comments of .gitlab-ci.yml explain each job in more detail. The exhaustive FloatText test is in
-# float-exhaustive.yml.
+# Builds and tests in the public image of https://github.com/armint/firmware-build-image. The exhaustive
+# FloatText test is in float-exhaustive.yml.
 on:
   push:
     branches: [main]
