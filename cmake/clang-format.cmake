@@ -7,7 +7,7 @@
 # tests/ and are never globbed.
 #
 # Different major versions of clang-format format the same file differently, so the version is pinned to the
-# clang-format of the CI image (firmware-builder: Clang 20). clang-format-20 is preferred over a plain clang-format;
+# clang-format of the CI image (firmware-build-image: Clang 20). clang-format-20 is preferred over a plain clang-format;
 # set ART_CLANG_FORMAT to use another executable. Without clang-format (or with one older than 18), the targets do
 # not exist and the configure continues.
 #

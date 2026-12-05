@@ -1,8 +1,7 @@
 name: CI
 
-# The same checks as .gitlab-ci.yml, in the public image of https://github.com/armint/firmware-build-image.
-# The comments of .gitlab-ci.yml explain each job in more detail. The exhaustive FloatText test is in
-# float-exhaustive.yml.
+# Builds and tests in the public image of https://github.com/armint/firmware-build-image. The exhaustive
+# FloatText test is in float-exhaustive.yml.
 on:
   push:
     branches: [main]
@@ -34,7 +33,7 @@ env:
 
 jobs:
   # Builds art-core, and art-core with art-storage-littlefs with LOGGING_DISABLED. Then checks that the minimum
-  # standard of art-core and the span-compat use follow ART_USE_STD_EXPECTED_SPAN (README.md, "Requirements").
+  # standard of art-core and the span-compat use follow ART_USE_STD_EXPECTED_SPAN (docs/cmake-integration.md, "Requirements").
   build:
     runs-on: ubuntu-latest
     container: ghcr.io/armint/firmware-build-image:v1.15.0
